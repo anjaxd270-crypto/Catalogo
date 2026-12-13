@@ -1,0 +1,282 @@
+/* ==========================================================
+   ESTRUCTURA GENERAL: barras, botones y escenario
+   ========================================================== */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ---------- Barras ---------- */
+.barra {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px clamp(10px, 3vw, 30px) 15px;
+  background: #FFFDF6;
+}
+
+/* Cinta arcoíris */
+.barra::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--arcoiris);
+}
+
+.barra--inferior { padding: 15px clamp(10px, 3vw, 30px) calc(12px + env(safe-area-inset-bottom)); }
+.barra--inferior::after { top: 0; bottom: auto; }
+
+.barra__titulo {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barra__titulo:not(:empty)::before,
+.barra__titulo:not(:empty)::after {
+  content: "✦";
+  margin: 0 .5em;
+  color: var(--dorado);
+}
+
+/* ---------- Botones tipo "bloque de juguete" ---------- */
+.btn {
+  --c: #8A6BE0;
+  --s: #664AB8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--toque);
+  padding: 9px 18px;
+  border: 2px solid rgba(255, 255, 255, .65);
+  border-radius: 999px;
+  color: #fff;
+  background: var(--c);
+  box-shadow: 0 4px 0 var(--s);
+  font-family: var(--fuente-titulo);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgba(40, 20, 60, .3);
+  cursor: pointer;
+  transition: transform var(--transicion), filter var(--transicion), box-shadow var(--transicion);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--s);
+}
+
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+
+#abrir-indice { --c: #EC5C9B; --s: #B93A73; }
+#volver       { --c: #3F9FDB; --s: #2B75A8; }
+#inicio       { --c: #F29B30; --s: #BE7114; }
+#anterior     { --c: #2FAFA5; --s: #1F7F78; }
+#siguiente    { --c: #F4715F; --s: #BE493A; }
+
+#anterior, #siguiente {
+  width: var(--toque);
+  padding: 0;
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* ---------- Escenario: cielo, nubes y colinas ----------
+   (sin padding: el motor del libro usa su tamaño) */
+.escenario {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  margin: 8px clamp(6px, 2vw, 20px);
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #BFE6FF 0%, #E4F5FF 55%, #FFF3D6 100%);
+  box-shadow: var(--sombra-suave);
+  touch-action: pan-y;
+}
+
+/* Nubes */
+.escenario::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70px 28px at 9% 18%, #fff 98%, transparent),
+    radial-gradient(circle 30px at 8% 15%, #fff 98%, transparent),
+    radial-gradient(ellipse 90px 32px at 91% 30%, #fff 98%, transparent),
+    radial-gradient(circle 36px at 92% 26%, #fff 98%, transparent),
+    radial-gradient(ellipse 55px 20px at 15% 62%, rgba(255,255,255,.8) 98%, transparent),
+    radial-gradient(circle 46px at 96% 4%, #FFE27A 98%, transparent);
+  animation: nubes 9s ease-in-out infinite alternate;
+}
+
+/* Colinas */
+.escenario::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 85% at 12% 100%, #A9DF9C 99%, transparent),
+    radial-gradient(ellipse 50% 65% at 88% 100%, #BEE8A8 99%, transparent),
+    radial-gradient(ellipse 60% 40% at 50% 100%, #8FD290 99%, transparent);
+}
+
+@keyframes nubes {
+  to { transform: translateX(14px); }
+}
+
+/* ---------- Progreso ---------- */
+.contador {
+  min-width: 82px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--violeta-claro);
+  font-family: var(--fuente-titulo);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#progreso {
+  flex: 1;
+  min-width: 50px;
+  max-width: 340px;
+  height: 28px;
+  margin: 0 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+#progreso::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 20px;
+  background: var(--arcoiris);
+}
+
+#progreso::-moz-range-track {
+  height: 12px;
+  border-radius: 20px;
+  background: var(--arcoiris);
+}
+
+#progreso::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -7px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: var(--rosa-fuerte);
+  box-shadow: 0 2px 8px rgba(40, 20, 60, .35);
+}
+
+#progreso::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: var(--rosa-fuerte);
+  box-shadow: 0 2px 8px rgba(40, 20, 60, .35);
+}
+
+/* ---------- Carga y avisos ---------- */
+.carga {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, #CDEBFF, #FFF3D6);
+}
+
+.carga__contenido {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 30px;
+  text-align: center;
+}
+
+.carga__contenido::before {
+  content: "🎨";
+  font-size: 64px;
+  animation: saltito 1.4s ease-in-out infinite;
+}
+
+@keyframes saltito {
+  50% { transform: translateY(-14px) rotate(8deg); }
+}
+
+.aviso-global {
+  position: fixed;
+  z-index: 2000;
+  right: 18px;
+  bottom: 18px;
+  max-width: min(420px, calc(100vw - 36px));
+  padding: 14px 18px;
+  border: 3px solid #fff;
+  border-radius: 18px;
+  color: #fff;
+  background: #4B3B82;
+  box-shadow: var(--sombra-media);
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .barra { gap: 6px; }
+
+  .barra--superior { flex-wrap: wrap; padding-top: 7px; }
+  .barra--superior .barra__titulo { order: -1; flex-basis: 100%; }
+  .barra--superior .btn { flex: 1; }
+
+  .btn { min-height: 42px; padding: 7px 10px; font-size: 13px; }
+
+  .escenario { margin: 4px; border-width: 3px; border-radius: 20px; }
+
+  .contador { min-width: 58px; padding: 5px 8px; font-size: 12px; }
+  #progreso { margin: 0 2px; }
+}

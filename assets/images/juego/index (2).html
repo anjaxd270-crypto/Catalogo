@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b7fab">
+<meta property="og:title" content="La Isla de los Pequeños Genios">
+<meta property="og:description" content="11 juegos para aprender jugando · Educación Inicial">
+<title>La Isla de los Pequeños Genios</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Comic Sans MS","Chalkboard SE",ui-rounded,system-ui,sans-serif;color:#123c55;min-height:100vh;background:linear-gradient(#7fd6f7,#c9f1ff 35%,#19a7c9 35.2%,#0b6f9e) fixed;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:4px solid #7b3fe4;outline-offset:2px}
+#app{max-width:560px;margin:auto;padding:12px 12px 28px}
+.screen{display:none}.screen.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes pop{40%{transform:scale(1.18)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pop{animation:pop .4s}.shake{animation:shake .35s}
+.panel{background:#fffaf0;border:4px solid #fff;border-radius:28px;box-shadow:0 8px 0 #0004;padding:18px;text-align:center}
+.big{display:inline-block;background:#ff7a3d;color:#fff;font-size:26px;font-weight:bold;padding:14px 34px;border-radius:40px;box-shadow:0 6px 0 #b94b17;margin-top:14px}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #b94b17}
+.big:disabled{opacity:.45}
+.mascot{font-size:96px;animation:float 2.6s ease-in-out infinite;display:inline-block;line-height:1.2}
+h1{font-size:clamp(30px,9vw,44px);color:#e8561c;line-height:1.1;margin:6px 0}
+input{font:inherit;font-size:22px;text-align:center;width:100%;max-width:300px;padding:10px;border-radius:20px;border:3px solid #9ad8ea;margin-top:10px;user-select:text;-webkit-user-select:text}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.round{width:52px;height:52px;border-radius:50%;background:#fff;font-size:25px;box-shadow:0 4px 0 #0003;flex:none}
+.chip{background:#fff;border-radius:30px;padding:10px 14px;font-weight:bold;font-size:17px;box-shadow:0 4px 0 #0003;text-align:center}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;margin-top:14px}
+.island{position:relative;background:#ffe3a1;border-radius:46% 54% 42% 58%/55% 50% 50% 45%;border-bottom:10px solid #d9a441;padding:14px 8px 10px;min-height:128px;font-weight:bold;font-size:17px}
+.island b{display:block;font-size:52px;font-weight:normal}
+.island small{display:block;font-size:15px;min-height:20px}
+.island:nth-child(4n+2),.island:nth-child(4n+3){background:#c8efa0;border-color:#76ad45}
+.island:active{transform:scale(.96)}
+.island.wide{grid-column:1/-1;background:#ffd3ea;border-color:#d272a8}
+.album{margin-top:18px}.stickers{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.stickers span{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:3px dashed #c9c0ae;font-size:26px}
+.stickers span.got{border:3px solid #ffb703;background:#fff3c4}
+#say{font-size:clamp(20px,5.6vw,25px);font-weight:bold;min-height:64px;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
+#stage{min-height:300px}
+#fb{font-size:21px;font-weight:bold;min-height:32px;margin-top:12px;color:#c2410c}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid.c4{grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:#fff;border:4px solid #bfe6f2;border-radius:22px;min-height:104px;font-size:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 0 #9bcbdc;line-height:1.2}
+.c4 .tile{min-height:80px;font-size:40px}
+.tile span{font-size:15px;font-weight:bold}
+.tile.ok{background:#d8f8d0;border-color:#4caf50}.tile.no{background:#ffe8d1;border-color:#ff9f43}
+.sky{position:relative;height:370px;overflow:hidden;border-radius:22px;background:linear-gradient(#a9e4ff,#eefaff)}
+.balloon{position:absolute;width:74px;height:92px;border-radius:50%;animation:float 2.4s ease-in-out infinite;box-shadow:inset -10px -12px 0 #0002,inset 12px 12px 0 #fff5}
+.balloon:after{content:"";position:absolute;left:36px;top:91px;width:2px;height:26px;background:#567}
+.balloon.gone{visibility:hidden}
+.huge{font-size:90px;line-height:1.3}
+.basket{min-height:74px;font-size:34px;background:#f3ead8;border-radius:22px;margin:8px 0 14px;padding:8px;overflow-wrap:anywhere}
+.row{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:8px}
+.seq{background:#e9f7fc;border-radius:22px;padding:12px;margin-bottom:16px;font-size:40px}
+.shadow{font-size:120px;filter:brightness(0);opacity:.8;line-height:1.3;margin-bottom:12px}
+canvas{display:block;width:100%;max-width:420px;aspect-ratio:1;margin:auto;background:#fff;border:4px solid #bfe6f2;border-radius:24px;touch-action:none}
+.colors{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.dot{width:44px;height:44px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #789}
+.dot.sel{box-shadow:0 0 0 5px #123c55}
+.soft{background:#fff;border:3px solid #9ad8ea;border-radius:20px;padding:10px 16px;font-weight:bold;font-size:17px;margin:5px}
+.confetti{position:fixed;top:-30px;pointer-events:none;font-size:26px;animation:fall 2.2s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}.confetti{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section class="screen on" id="start">
+  <div class="panel" style="margin-top:24px">
+    <div class="mascot">🐙</div>
+    <h1>La Isla de los Pequeños Genios</h1>
+    <p style="font-size:19px">¡11 juegos para aprender y divertirse!</p>
+    <input id="name" maxlength="18" placeholder="Escribe tu nombre" autocomplete="off" aria-label="Nombre del niño o niña">
+    <br><button class="big" id="play">▶ ¡Jugar!</button>
+    <p style="font-size:14px;margin-top:16px">👨‍👩‍👧 Sube el volumen: el juego lee las indicaciones.<br>Educación Inicial · 3 a 5 años</p>
+  </div>
+</section>
+
+<section class="screen" id="home">
+  <div class="bar">
+    <button class="round" id="toStart" aria-label="Cambiar nombre">👤</button>
+    <div class="chip" id="hello" style="flex:1"></div>
+    <button class="round sound" aria-label="Sonido">🔊</button>
+  </div>
+  <div class="map" id="map"></div>
+  <div class="panel album">
+    <strong id="count"></strong>
+    <div class="stickers" id="stickers"></div>
+    <button class="big" id="toDiploma">🎓 Mi diploma</button>
+    <p id="dipHint" style="font-size:15px;margin-top:10px"></p>
+    <button class="soft" id="share">📤 Compartir juego</button>
+    <button class="soft" id="reset">🔄 Empezar de nuevo</button>
+    <p id="note" style="font-size:15px" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="screen" id="game">
+  <div class="bar">
+    <button class="round back" aria-label="Volver al mapa">🏠</button>
+    <div class="chip" id="title" style="flex:1"></div>
+    <button class="round sound" aria-label="Sonido">🔊</button>
+  </div>
+  <div class="panel">
+    <div id="say"><span id="sayText"></span><button class="round" id="repeat" aria-label="Escuchar otra vez">👂</button></div>
+    <div id="stage"></div>
+    <div id="fb" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="screen" id="win">
+  <div class="panel" style="margin-top:40px">
+    <div class="huge pop" id="prize"></div>
+    <h1>¡Muy bien!</h1>
+    <div style="font-size:46px" id="winStars"></div>
+    <p style="font-size:20px">¡Ganaste un nuevo sticker!</p>
+    <button class="big" id="nextGame">Siguiente juego ➜</button><br>
+    <button class="soft back" style="margin-top:16px">🏠 Volver a la isla</button>
+  </div>
+</section>
+
+<section class="screen" id="diploma">
+  <div class="bar"><button class="round back" aria-label="Volver al mapa">🏠</button><div class="chip" style="flex:1">🎓 Mi diploma</div></div>
+  <div class="panel">
+    <canvas id="dip" width="900" height="650" style="aspect-ratio:900/650;max-width:100%"></canvas>
+    <button class="big" id="save">💾 Guardar diploma</button>
+    <p style="font-size:14px;margin-top:10px">Si no se descarga, toma una captura de pantalla 📸</p>
+  </div>
+</section>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const rand=n=>Math.floor(Math.random()*n);
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e};
+
+/* ---------- guardado ---------- */
+let data={name:"",stars:{},mute:false};
+try{Object.assign(data,JSON.parse(localStorage.getItem("islaGenios")||"{}"))}catch(e){}
+const persist=()=>{try{localStorage.setItem("islaGenios",JSON.stringify(data))}catch(e){}};
+
+/* ---------- sonido y voz ---------- */
+let ac;
+function tone(f,d=.18,when=0,type="sine"){
+  if(data.mute)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    ac.resume();
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+when;
+    o.type=type;o.frequency.value=f;
+    g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);
+  }catch(e){}
+}
+const sndOk=()=>{tone(660);tone(880,.2,.12)};
+const sndNo=()=>tone(220,.25,0,"triangle");
+const sndWin=()=>[523,659,784,1046].forEach((f,i)=>tone(f,.3,i*.14));
+function speak(text){
+  if(data.mute||!("speechSynthesis"in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text.replace(/[^\p{L}\p{N}\s.,¡!¿?]/gu,""));
+  const v=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith("es"));
+  const best=v.find(v=>/PE|US|MX|419/i.test(v.lang))||v[0];
+  if(best)u.voice=best;
+  u.lang=best?best.lang:"es-ES";u.rate=.9;u.pitch=1.2;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- motor ---------- */
+let current=null,run=0,mistakes=0,instruction="";
+const later=(fn,ms)=>{const id=run;setTimeout(()=>{if(id===run)fn()},ms)};
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)}
+function ask(text){instruction=text;$("sayText").textContent=text;speak(text)}
+function stage(){const s=$("stage");s.innerHTML="";$("fb").textContent="";return s}
+function good(msg="¡Muy bien! 🌟",voice=true){sndOk();$("fb").textContent=msg;if(voice)speak(msg)}
+function bad(node){mistakes++;sndNo();$("fb").textContent="¡Casi! Inténtalo otra vez 💪";speak("Inténtalo otra vez");
+  if(node){node.classList.add("shake","no");later(()=>node.classList.remove("shake","no"),500)}}
+function confetti(){for(let i=0;i<30;i++){const c=el("div","confetti",["⭐","🎉","🌸","💙","🐚"][rand(5)]);c.style.left=rand(100)+"vw";c.style.animationDelay=Math.random()+"s";document.body.append(c);setTimeout(()=>c.remove(),3500)}}
+function rounds(list,draw){let i=0;const next=()=>{if(i>=list.length)return finish();$("title").textContent=`${current.icon} ${current.name} · ${i+1}/${list.length}`;draw(list[i++],next)};next()}
+
+/* Elegir una respuesta entre varias */
+function choose(s,options,answer,next,cls="grid"){
+  const g=el("div",cls);let done=false;
+  mix(options).forEach(o=>{
+    const b=el("button","tile",o);b.dataset.ok=o===answer?1:0;
+    b.onclick=()=>{if(done)return;if(o!==answer)return bad(b);done=true;b.classList.add("ok","pop");good();later(next,1300)};
+    g.append(b);
+  });
+  s.append(g);
+}
+
+/* ---------- juegos ---------- */
+function balloons(){
+  const C=[["rojos","#ef3e42"],["azules","#2f7de1"],["amarillos","#ffd22e"],["verdes","#3fb65b"],["morados","#8e55d6"],["anaranjados","#ff8a1f"]];
+  rounds(mix(C).slice(0,3),([name,color],next)=>{
+    const s=stage(),sky=el("div","sky");ask(`Revienta los globos ${name}`);
+    const others=mix(C.filter(c=>c[0]!==name));
+    const all=mix([color,color,color,others[0][1],others[1][1],others[2][1],others[0][1],others[1][1],others[2][1]]);
+    let left=3;
+    all.forEach((c,i)=>{
+      const b=el("button","balloon");b.style.background=c;b.dataset.ok=c===color?1:0;b.setAttribute("aria-label","globo");
+      b.style.left=`calc(${(i%3)*33.3+16.6}% - 37px)`;b.style.top=(Math.floor(i/3)*118+8+(i%3===1?14:0))+"px";b.style.animationDelay=-Math.random()*2+"s";
+      b.onclick=()=>{if(left<1)return;if(c!==color){mistakes++;sndNo();speak("Busca los globos "+name);return}
+        b.classList.add("gone");b.dataset.ok=0;tone(900,.08,0,"square");left--;if(!left){good("¡Pum! ¡Excelente! 🎈");later(next,1500)}};
+      sky.append(b);
+    });
+    s.append(sky);
+  });
+}
+
+function feed(){
+  const F=[["manzanas","🍎"],["plátanos","🍌"],["fresas","🍓"],["zanahorias","🥕"]];
+  const words=["uno","dos","tres","cuatro","cinco","seis"];
+  rounds(mix([2,3,4,5]),(n,next)=>{
+    const [name,icon]=F[rand(F.length)],s=stage();
+    ask(`La rana quiere ${words[n-1]} ${name}. Toca para darle de comer y luego toca Listo`);
+    const frog=el("div","huge","🐸"),basket=el("div","basket"),g=el("div","grid c4");let count=0,done=false;
+    for(let i=0;i<8;i++){const b=el("button","tile",icon);b.dataset.food=1;
+      b.onclick=()=>{if(done||b.disabled)return;b.disabled=true;b.style.visibility="hidden";count++;basket.textContent+=icon;tone(400+count*60,.12);speak(words[count-1]||"muchas");
+        frog.classList.remove("pop");void frog.offsetWidth;frog.classList.add("pop")};
+      g.append(b)}
+    const ok=el("button","big","✅ Listo");ok.id="ready";
+    ok.onclick=()=>{if(done)return;
+      if(count===n){done=true;good(`¡Ñam ñam! Son ${words[n-1]} 😋`);later(next,2000);return}
+      bad(basket);speak(count>n?"Son muchas. Vamos a contar otra vez":"Faltan. Vamos a contar otra vez");
+      count=0;basket.textContent="";[...g.children].forEach(b=>{b.disabled=false;b.style.visibility=""})};
+    s.dataset.n=n;s.append(frog,basket,g,ok);
+  });
+}
+
+function memory(){
+  rounds([3,4],(pairs,next)=>{
+    const s=stage(),g=el("div","grid c4");ask("Encuentra las parejas de animalitos");
+    const set=mix(["🐶","🐱","🦁","🐼","🐵","🐷","🐰","🐨"]).slice(0,pairs);
+    let open=[],found=0,lock=false;
+    mix([...set,...set]).forEach(a=>{
+      const b=el("button","tile","🌴");b.dataset.a=a;b.setAttribute("aria-label","carta");
+      b.onclick=()=>{if(lock||open.includes(b)||b.classList.contains("ok"))return;b.textContent=a;tone(500,.1);open.push(b);
+        if(open.length<2)return;
+        const [x,y]=open;
+        if(x.dataset.a===y.dataset.a){x.classList.add("ok","pop");y.classList.add("ok","pop");open=[];found++;good("¡Una pareja! 🎉");if(found===pairs)later(next,1500)}
+        else{lock=true;later(()=>{x.textContent=y.textContent="🌴";open=[];lock=false},1000)}};
+      g.append(b)});
+    s.append(g);
+  });
+}
+
+function homes(){
+  const water=["🐟","🐙","🐳","🦀","🐬"],land=["🐘","🐄","🐕","🦒","🐇"];
+  const list=mix([...mix(water).slice(0,3).map(a=>[a,"agua"]),...mix(land).slice(0,3).map(a=>[a,"tierra"])]);
+  rounds(list,([animal,home],next)=>{
+    const s=stage(),a=el("div","huge",animal),g=el("div","grid");let done=false;
+    ask("¿Dónde vive este animalito? ¿En el agua o en la tierra?");
+    [["agua","🌊","Agua"],["tierra","🌳","Tierra"]].forEach(([k,i,t])=>{
+      const b=el("button","tile",`${i}<span>${t}</span>`);b.dataset.ok=k===home?1:0;
+      b.onclick=()=>{if(done)return;if(k!==home)return bad(b);done=true;b.classList.add("ok","pop");good(`¡Sí! Vive en ${k==="agua"?"el agua":"la tierra"}`);later(next,1600)};
+      g.append(b)});
+    s.append(a,g);
+  });
+}
+
+function patterns(){
+  const P=[[["🔴","🔵"],[0,1,0,1,0]],[["🌞","🌙"],[0,0,1,0,0]],[["🍓","🍌","🍇"],[0,1,2,0,1]],[["🐸","🦋"],[0,1,1,0,1]]];
+  const extra=["⭐","🌸","🐚"];
+  rounds(P,([icons,order],next)=>{
+    const s=stage();ask("Mira con atención. ¿Qué sigue?");
+    const cycle={"0,1,0,1,0":1,"0,0,1,0,0":1,"0,1,2,0,1":2,"0,1,1,0,1":1}[order.join()];
+    s.append(el("div","seq",order.map(i=>icons[i]).join(" ")+" ❓"));
+    const opts=[...icons];while(opts.length<4)opts.push(extra[opts.length-icons.length]);
+    choose(s,opts,icons[cycle],next);
+  });
+}
+
+function sizes(){
+  rounds(mix(["🐘","🐢","🌻","🐳","🚗"]).slice(0,3),(icon,next)=>{
+    const s=stage(),row=el("div","row");ask("Toca del más pequeño al más grande");
+    let pos=0;
+    mix([0,1,2]).forEach(i=>{
+      const b=el("button","tile",icon);b.style.fontSize=[34,62,92][i]+"px";b.style.width="31%";b.style.minHeight="150px";b.dataset.order=i;
+      b.onclick=()=>{if(b.classList.contains("ok"))return;if(i!==pos)return bad(b);b.classList.add("ok","pop");pos++;
+        if(pos===3){good("¡Ordenaste todo! 📏");later(next,1500)}else good(["¡Ese es el pequeño!","¡Ahora el mediano!"][pos-1])};
+      row.append(b)});
+    s.append(row);
+  });
+}
+
+function trace(){
+  const line=(...p)=>p;
+  const circle=Array.from({length:41},(_,i)=>[300+200*Math.sin(i/40*2*Math.PI),300-200*Math.cos(i/40*2*Math.PI)]);
+  const shapes=[
+    ["el camino en zigzag",[line([70,380],[180,210],[300,380],[420,210],[530,380])]],
+    ["el círculo",[circle]],
+    ["el triángulo",[line([300,90],[510,480],[90,480],[300,90])]],
+    ["la vocal A",[line([140,520],[300,80],[460,520]),line([205,350],[395,350])]],
+    ["la vocal E",[line([440,90],[170,90],[170,510],[440,510]),line([170,300],[390,300])]]
+  ];
+  rounds(shapes,([name,strokes],next)=>{
+    const s=stage(),c=el("canvas");c.width=c.height=600;const x=c.getContext("2d");
+    ask(`Con tu dedito, sigue los puntos y dibuja ${name}`);
+    const dots=[];
+    strokes.forEach(p=>{for(let i=1;i<p.length;i++){const [a,b]=[p[i-1],p[i]],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/32));
+      for(let k=0;k<=n;k++)dots.push({x:a[0]+(b[0]-a[0])*k/n,y:a[1]+(b[1]-a[1])*k/n,hit:false})}});
+    const paint=(d)=>{x.beginPath();x.arc(d.x,d.y,d.hit?19:11,0,7);x.fillStyle=d.hit?"#ff7a3d":"#9fcfe0";x.fill()};
+    dots.forEach(paint);
+    x.font="54px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("🐌",dots[0].x,dots[0].y);
+    let last=null,done=false;
+    const pt=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left-c.clientLeft)*600/c.clientWidth,y:(e.clientY-r.top-c.clientTop)*600/c.clientHeight}};
+    function move(a,b){
+      const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/10));
+      for(let k=0;k<=n;k++){const px=a.x+(b.x-a.x)*k/n,py=a.y+(b.y-a.y)*k/n;
+        dots.forEach(d=>{if(!d.hit&&Math.hypot(d.x-px,d.y-py)<42){d.hit=true;paint(d)}})}
+      if(!done&&dots.filter(d=>d.hit).length>=dots.length*.92){done=true;good("¡Qué lindo trazo! ✏️");later(next,1600)}
+    }
+    c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);last=pt(e);move(last,last)};
+    c.onpointermove=e=>{if(!last)return;const p=pt(e);move(last,p);last=p};
+    c.onpointerup=c.onpointercancel=()=>last=null;
+    c.dots=dots;s.append(c);
+  });
+}
+
+function shadows(){
+  const all=["🐘","🦒","🐢","🦋","🚲","✈️","🌵","🐇","🍍","☂️","🦆","🐌"];
+  rounds(mix(all).slice(0,4),(a,next)=>{
+    const s=stage();ask("¿De quién es esta sombra?");
+    s.append(el("div","shadow",a));
+    choose(s,[a,...mix(all.filter(v=>v!==a)).slice(0,3)],a,next);
+  });
+}
+
+function feelings(){
+  const E=[["😊","feliz"],["😢","triste"],["😠","enojado"],["😲","sorprendido"],["😴","con sueño"]];
+  rounds(mix(E).slice(0,4),([face,word],next)=>{
+    const s=stage();ask(`Toca la carita que está ${word}`);
+    const others=mix(E.map(e=>e[0]).filter(f=>f!==face)).slice(0,3);
+    choose(s,[face,...others],face,next);
+  });
+}
+
+function habits(){
+  const H=[
+    ["para lavarnos las manos",[["💧","Mojar"],["🧼","Jabonar"],["🚿","Enjuagar"],["🧻","Secar"]]],
+    ["para que crezca una planta",[["🌰","Semilla"],["💦","Regar"],["🌱","Brote"],["🌻","Flor"]]],
+    ["de nuestro día",[["🌅","Despertar"],["🥣","Desayunar"],["🎒","Ir al jardín"],["🌙","Dormir"]]]
+  ];
+  rounds(H,([title,steps],next)=>{
+    const s=stage(),out=el("div","basket"),g=el("div","grid");ask(`Ordena los pasos ${title}. ¿Qué va primero?`);
+    let pos=0;
+    mix(steps.map((v,i)=>[v,i])).forEach(([[icon,t],i])=>{
+      const b=el("button","tile",`${icon}<span>${t}</span>`);b.dataset.order=i;
+      b.onclick=()=>{if(b.classList.contains("ok"))return;if(i!==pos)return bad(b);b.classList.add("ok","pop");out.textContent+=(pos?" ➜ ":"")+icon;pos++;
+        if(pos===steps.length){good("¡Lo ordenaste muy bien! 👏");later(next,1800)}else good(t)};
+      g.append(b)});
+    s.append(out,g);
+  });
+}
+
+function music(){
+  const A=[["🐮",262,"#ffd6e7"],["🐸",330,"#d8f8d0"],["🐥",392,"#fff3b0"],["🐳",523,"#cfe8ff"]];
+  rounds([2,3,4],(len,next)=>{
+    const s=stage(),g=el("div","grid"),seq=Array.from({length:len},()=>rand(4));let pos=0,lock=true,play=0;
+    ask("Escucha, mira la canción y repítela");
+    const flash=i=>{const b=g.children[i];tone(A[i][1],.45,0,"triangle");b.style.transform="scale(1.12)";b.style.borderColor="#ff7a3d";setTimeout(()=>{b.style.transform="";b.style.borderColor=""},420)};
+    const demo=(wait)=>{const me=++play;lock=true;pos=0;$("fb").textContent="👀 Mira y escucha…";
+      seq.forEach((i,k)=>later(()=>{if(me===play)flash(i)},wait+k*750));
+      later(()=>{if(me===play){lock=false;$("fb").textContent="👉 ¡Tu turno!"}},wait+len*750)};
+    A.forEach(([icon,,color],i)=>{const b=el("button","tile",icon);b.style.background=color;
+      b.onclick=()=>{if(lock)return;flash(i);
+        if(i!==seq[pos]){lock=true;bad();later(()=>demo(400),900);return}
+        if(++pos===len){lock=true;good("¡Qué buena memoria! 🎵");later(next,1500)}};
+      g.append(b)});
+    const again=el("button","soft","🔁 Ver otra vez");again.onclick=()=>{if(!lock)demo(200)};
+    s.seq=seq;s.append(g,again);demo(2600);
+  });
+}
+
+function paint(){
+  const s=stage(),c=el("canvas"),x=(c.width=c.height=600,c.getContext("2d"));
+  $("title").textContent="🎨 Pinto libre";ask("Dibuja lo que más te gusta");
+  let color="#ef3e42",stamp="",last=null;
+  const clear=()=>{x.fillStyle="#fff";x.fillRect(0,0,600,600)};clear();
+  const tools=el("div","colors");
+  const select=b=>{tools.querySelectorAll(".sel").forEach(n=>n.classList.remove("sel"));b.classList.add("sel")};
+  ["#ef3e42","#ff8a1f","#ffd22e","#3fb65b","#2f7de1","#8e55d6","#ff6fb5","#7a4a2a","#222222","#ffffff"].forEach((k,i)=>{
+    const b=el("button","dot"+(i?"":" sel"));b.style.background=k;b.setAttribute("aria-label",k==="#ffffff"?"borrador":"color");b.onclick=()=>{color=k;stamp="";select(b)};tools.append(b)});
+  ["⭐","🌸","🐠"].forEach(k=>{const b=el("button","dot",k);b.style.fontSize="24px";b.onclick=()=>{stamp=k;select(b)};tools.append(b)});
+  const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left-c.clientLeft)*600/c.clientWidth,(e.clientY-r.top-c.clientTop)*600/c.clientHeight]};
+  const stroke=(a,b)=>{x.strokeStyle=color;x.lineWidth=color==="#ffffff"?54:22;x.lineCap="round";x.beginPath();x.moveTo(...a);x.lineTo(b[0]+.1,b[1]);x.stroke()};
+  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);const p=pt(e);if(stamp){x.font="80px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(stamp,...p);tone(700,.1);return}last=p;stroke(p,p)};
+  c.onpointermove=e=>{if(!last)return;const p=pt(e);stroke(last,p);last=p};
+  c.onpointerup=c.onpointercancel=()=>last=null;
+  const wipe=el("button","soft","🗑️ Limpiar");wipe.onclick=clear;
+  s.append(c,tools,wipe);
+}
+
+const GAMES=[
+  {id:"globos",icon:"🎈",name:"Colores",prize:"🦜",go:balloons},
+  {id:"rana",icon:"🐸",name:"Contar",prize:"🐢",go:feed},
+  {id:"memoria",icon:"🃏",name:"Memoria",prize:"🦊",go:memory},
+  {id:"hogar",icon:"🌊",name:"¿Dónde vive?",prize:"🐬",go:homes},
+  {id:"patron",icon:"🧩",name:"Patrones",prize:"🦄",go:patterns},
+  {id:"tamano",icon:"📏",name:"Tamaños",prize:"🐘",go:sizes},
+  {id:"trazos",icon:"✏️",name:"Trazos",prize:"🐝",go:trace},
+  {id:"sombras",icon:"🔦",name:"Sombras",prize:"🦉",go:shadows},
+  {id:"emocion",icon:"😊",name:"Emociones",prize:"🌈",go:feelings},
+  {id:"habitos",icon:"🧼",name:"Ordeno pasos",prize:"🌟",go:habits},
+  {id:"musica",icon:"🎵",name:"Música",prize:"🦋",go:music}
+];
+const total=()=>GAMES.filter(g=>data.stars[g.id]).length;
+
+function open(game){run++;current=game;mistakes=0;$("title").textContent=`${game.icon} ${game.name}`;show("game");game.go()}
+function finish(){
+  const n=mistakes<=1?3:mistakes<=4?2:1;
+  data.stars[current.id]=Math.max(n,data.stars[current.id]||0);persist();
+  $("prize").textContent=current.prize;$("winStars").textContent="⭐".repeat(n);
+  const all=total()===GAMES.length;
+  $("nextGame").textContent=all?"🎓 Ver mi diploma":"Siguiente juego ➜";
+  show("win");sndWin();confetti();speak(all?"¡Felicidades! Completaste toda la isla":"¡Muy bien! Ganaste un nuevo sticker");
+}
+function home(){
+  run++;if("speechSynthesis"in window)speechSynthesis.cancel();
+  $("hello").textContent=`¡Hola, ${data.name||"explorador"}! 🐙`;
+  const m=$("map");m.innerHTML="";
+  GAMES.forEach(g=>{const n=data.stars[g.id]||0,b=el("button","island",`<b>${g.icon}</b>${g.name}<small>${"⭐".repeat(n)}</small>`);b.dataset.id=g.id;b.onclick=()=>open(g);m.append(b)});
+  const p=el("button","island wide","<b>🎨</b>Pinto libre");p.onclick=()=>{run++;current=null;show("game");paint()};m.append(p);
+  $("count").textContent=`Mis stickers: ${total()} de ${GAMES.length}`;
+  $("stickers").innerHTML=GAMES.map(g=>data.stars[g.id]?`<span class="got">${g.prize}</span>`:"<span>❔</span>").join("");
+  const all=total()===GAMES.length;$("toDiploma").disabled=!all;
+  $("dipHint").textContent=all?"¡Tu diploma está listo!":"Completa los 11 juegos para ganar tu diploma.";
+  $("note").textContent="";show("home");
+}
+function diploma(){
+  run++;show("diploma");
+  const x=$("dip").getContext("2d");
+  x.fillStyle="#fffaf0";x.fillRect(0,0,900,650);
+  x.strokeStyle="#0b7fab";x.lineWidth=18;x.strokeRect(20,20,860,610);
+  x.strokeStyle="#ffb703";x.lineWidth=6;x.strokeRect(45,45,810,560);
+  x.textAlign="center";x.textBaseline="middle";
+  const write=(t,y,size,color)=>{x.fillStyle=color;x.font=`bold ${size}px "Comic Sans MS",system-ui,sans-serif`;x.fillText(t,450,y,760)};
+  write("🐙",115,80,"#000");write("DIPLOMA",205,72,"#e8561c");
+  write("Se entrega con mucho cariño a",275,28,"#123c55");
+  write(data.name||"Gran Explorador(a)",350,60,"#7b3fe4");
+  write("por completar La Isla de los Pequeños Genios",425,30,"#123c55");
+  write(GAMES.map(g=>g.prize).join(" "),495,38,"#000");
+  write(`Fecha: ${new Date().toLocaleDateString("es-PE")}`,565,24,"#123c55");
+  speak(`¡Felicidades ${data.name}! Este es tu diploma`);confetti();
+}
+
+/* ---------- botones ---------- */
+$("name").value=data.name;
+$("play").onclick=()=>{data.name=$("name").value.trim();persist();home();sndOk();speak(`Hola ${data.name}. Bienvenido a la isla. Elige una isla para jugar`)};
+$("toStart").onclick=()=>show("start");
+document.querySelectorAll(".back").forEach(b=>b.onclick=home);
+$("repeat").onclick=()=>speak(instruction);
+const icons=()=>document.querySelectorAll(".sound").forEach(b=>b.textContent=data.mute?"🔇":"🔊");
+document.querySelectorAll(".sound").forEach(b=>b.onclick=()=>{data.mute=!data.mute;persist();icons();if(data.mute&&"speechSynthesis"in window)speechSynthesis.cancel()});
+$("nextGame").onclick=()=>{if(total()===GAMES.length)return diploma();const i=GAMES.indexOf(current);
+  open([...GAMES.slice(i+1),...GAMES.slice(0,i)].find(g=>!data.stars[g.id]))};
+$("toDiploma").onclick=diploma;
+$("save").onclick=()=>{const a=document.createElement("a");a.download="diploma.png";a.href=$("dip").toDataURL("image/png");a.click()};
+let armed=0;
+$("reset").onclick=()=>{if(Date.now()-armed>4000){armed=Date.now();$("note").textContent="Toca otra vez para borrar los stickers.";return}
+  armed=0;data.stars={};data.name="";persist();$("name").value="";show("start")};
+$("share").onclick=async()=>{
+  if(!location.protocol.startsWith("http")){$("note").textContent="Para compartir por enlace, primero publica este archivo en internet.";return}
+  const info={title:"La Isla de los Pequeños Genios",text:"🐙 Juego para aprender en Inicial",url:location.href};
+  try{if(navigator.share)await navigator.share(info);else{await navigator.clipboard.writeText(location.href);$("note").textContent="✅ Enlace copiado"}}catch(e){}
+};
+icons();
+</script>
+</body>
+</html>

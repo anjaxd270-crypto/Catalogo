@@ -1,0 +1,93 @@
+/* ==========================================================
+   TEMA: "Aula de colores" (Educación Inicial)
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap');
+
+:root {
+  color-scheme: light;
+
+  --fondo: #DDF1FF;
+  --superficie: #FFFFFF;
+  --papel: #FFFDF6;
+  --papel-reverso: #FFF4DC;
+
+  --texto: #2F2A55;
+  --texto-suave: #6C6790;
+
+  --borde: #E6DEF6;
+  --enfoque: #5B45C9;
+  --foco: var(--enfoque);
+  --error: #D9404F;
+  --superposicion: rgba(36, 30, 72, .65);
+
+  --rosa: #F47DB5;
+  --rosa-fuerte: #E0458C;
+  --coral: #FF806F;
+  --naranja: #FFA045;
+  --amarillo: #FFD24A;
+  --dorado: #F2B134;
+  --verde: #6FC77F;
+  --turquesa: #3FC1BA;
+  --celeste: #6EC3F4;
+  --azul: #4C8FE6;
+  --violeta: #8A6BE0;
+  --morado: var(--violeta);
+  --lila: #C3A5F5;
+
+  --rosa-claro: #FFE1EF;
+  --coral-claro: #FFE5DE;
+  --amarillo-claro: #FFF2C4;
+  --verde-claro: #E2F6E0;
+  --turquesa-claro: #DAF5F2;
+  --celeste-claro: #E0F2FF;
+  --violeta-claro: #EEE7FF;
+  --lila-claro: #F4EEFF;
+
+  --arcoiris: linear-gradient(90deg,
+    #F4679D 0 16.6%, #FFA045 0 33.3%, #FFD24A 0 50%,
+    #6FC77F 0 66.6%, #4FB6E8 0 83.3%, #8A6BE0 0);
+
+  --fuente-titulo: 'Fredoka', 'Trebuchet MS', sans-serif;
+  --fuente-texto: 'Nunito', 'Trebuchet MS', sans-serif;
+  --fuente: var(--fuente-texto);
+
+  --radio: 22px;
+  --radio-grande: 32px;
+  --toque: 46px;
+
+  --sombra-suave: 0 5px 14px rgba(58, 45, 110, .10);
+  --sombra-media: 0 12px 28px rgba(58, 45, 110, .18);
+  --sombra-fuerte: 0 20px 45px rgba(48, 36, 90, .25);
+
+  --transicion: 220ms cubic-bezier(.34, 1.45, .64, 1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--fuente-texto);
+  color: var(--texto);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea, select { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--enfoque);
+  outline-offset: 3px;
+}
+
+::selection { color: #fff; background: var(--violeta); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
